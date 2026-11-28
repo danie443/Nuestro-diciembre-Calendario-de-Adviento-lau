@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Diciembre - 24 Días Contigo</title>
+
+  <!-- Tipografías elegantes: Playfair Display (serif romántica) y Poppins (lectura limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            noche: '#170810',
+            vino: '#2d0d1a',
+            borgona: '#4a1426',
+            terciopelo: '#b83244',
+            dorado: '#f5c97b',
+            crema: '#fdf6ec',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       ESTILOS GENERALES — ESTÉTICA NAVIDEÑA ROMÁNTICA ELEGANTE
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(184, 50, 68, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(245, 201, 123, 0.12) 0%, transparent 42%),
+        linear-gradient(165deg, #12060d 0%, #240a16 48%, #360f1e 100%);
+      background-attachment: fixed;
+      color: #fdf6ec;
+    }
+
+    /* Capas de lienzo para nieve (fondo) y confeti festivo (frente) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Paneles translúcidos cálidos */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(253, 246, 236, 0.10), rgba(253, 246, 236, 0.03));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 201, 123, 0.25);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    /* =========================================================================
+       CUADRITOS ESPECIALES TIPO SOBRE SELLADO (CARTA INICIO Y CARTA FINAL)
+       ========================================================================= */
+    .envelope-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(74, 20, 38, 0.85) 0%, rgba(36, 10, 22, 0.92) 55%, rgba(62, 16, 32, 0.88) 100%);
+      border: 1.5px solid rgba(245, 201, 123, 0.55);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(245, 201, 123, 0.14),
+        inset 0 1px 0 rgba(255, 243, 214, 0.2);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .envelope-card::before {
+      /* Solapa decorativa sutil tipo sobre */
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: linear-gradient(180deg, rgba(245, 201, 123, 0.12) 0%, transparent 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-3px);
+      border-color: #f5c97b;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(245, 201, 123, 0.28);
+    }
+
+    .envelope-card:active {
+      transform: scale(0.99);
+    }
+
+    .envelope-card-unlocked {
+      background: linear-gradient(135deg, rgba(124, 34, 54, 0.72) 0%, rgba(45, 13, 26, 0.92) 55%, rgba(164, 118, 48, 0.32) 100%);
+      border-color: #f5c97b;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(245, 201, 123, 0.28);
+    }
+
+    /* Sello de lacre rojo vino con borde dorado */
+    .wax-seal {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #dc4c5e 0%, #9f1f31 58%, #6d1220 100%);
+      border: 2px solid rgba(245, 201, 123, 0.85);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.5),
+        inset 0 2px 5px rgba(255, 225, 225, 0.35),
+        inset 0 -3px 6px rgba(50, 5, 14, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(245, 201, 123, 0.55);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       TARJETAS DE LOS 24 DÍAS
+       ========================================================================= */
+    .day-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .day-card:active {
+      transform: scale(0.97);
+    }
+
+    .day-card-available {
+      background: linear-gradient(155deg, rgba(253, 246, 236, 0.13) 0%, rgba(184, 50, 68, 0.18) 100%);
+      border: 1px solid rgba(245, 201, 123, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .day-card-available:hover {
+      border-color: #f5c97b;
+      box-shadow: 0 12px 28px rgba(184, 50, 68, 0.32), 0 0 20px rgba(245, 201, 123, 0.24);
+    }
+
+    .day-card-locked {
+      background: linear-gradient(155deg, rgba(20, 8, 15, 0.72) 0%, rgba(45, 13, 26, 0.5) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      opacity: 0.7;
+    }
+
+    .day-card-completed {
+      background: linear-gradient(145deg, rgba(245, 201, 123, 0.26) 0%, rgba(184, 50, 68, 0.34) 100%);
+      border: 1.5px solid #f5c97b;
+      box-shadow: 0 0 22px rgba(245, 201, 123, 0.28), inset 0 0 18px rgba(245, 201, 123, 0.14);
+    }
+
+    .day-card-completed::after {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(255, 243, 207, 0.22) 50%,
+        transparent 60%
+      );
+      transform: translateX(-100%);
+      animation: shimmer 5.2s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      35%, 100% { transform: translateX(100%); }
+    }
+
+    /* =========================================================================
+       BOTONES Y PAPEL PERGAMINO PARA CARTAS
+       ========================================================================= */
+    .btn-gold {
+      background: linear-gradient(135deg, #f7d28b 0%, #dda246 100%);
+      color: #240a16;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(245, 201, 123, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(245, 201, 123, 0.42);
+    }
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* Botón verde/dorado elegante para Spotify */
+    .btn-spotify {
+      background: linear-gradient(135deg, #1db954 0%, #158b40 68%, #b98b34 100%);
+      color: #fdf6ec;
+      font-weight: 600;
+      border: 1px solid rgba(245, 201, 123, 0.55);
+      box-shadow: 0 6px 20px rgba(29, 185, 84, 0.28);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-spotify:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.38);
+    }
+    .btn-spotify:active {
+      transform: scale(0.98);
+    }
+
+    .btn-velvet {
+      background: linear-gradient(135deg, #b83244 0%, #861c2c 100%);
+      color: #fdf6ec;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(184, 50, 68, 0.35);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-velvet:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Papel pergamino romántico */
+    .parchment-paper {
+      background:
+        radial-gradient(circle at top right, rgba(245, 201, 123, 0.22), transparent 55%),
+        linear-gradient(180deg, #fffbf4 0%, #f8ebd5 100%);
+      color: #361520;
+      border: 2px solid #dfba72;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 38px rgba(212, 168, 92, 0.22);
+    }
+
+    /* Animaciones de aparición y error */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* =========================================================================
+       ESTILOS DE LOS 5 MINIJUEGOS
+       ========================================================================= */
+
+    /* 1. Raspa y Gana */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 2px solid #f5c97b;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .scratch-underlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+      background: radial-gradient(circle at center, #fff9ef 0%, #f4dfc0 100%);
+      color: #361520;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.55s ease;
+    }
+
+    /* 3. Memoria 3D */
+    .memory-card {
+      perspective: 850px;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+    }
+
+    .memory-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .memory-card.flipped .memory-inner,
+    .memory-card.matched .memory-inner {
+      transform: rotateY(180deg);
+    }
+
+    .memory-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .memory-front {
+      background: linear-gradient(145deg, #4e172a, #2a0c18);
+      border: 1.5px solid rgba(245, 201, 123, 0.48);
+      color: #f5c97b;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .memory-back {
+      background: linear-gradient(145deg, #fffbf4, #f4e2c6);
+      border: 2px solid #f5c97b;
+      transform: rotateY(180deg);
+      font-size: 1.9rem;
+      box-shadow: 0 4px 12px rgba(245, 201, 123, 0.25);
+    }
+
+    .memory-card.matched .memory-back {
+      background: linear-gradient(145deg, #fef0ce, #f5c97b);
+      box-shadow: 0 0 18px rgba(245, 201, 123, 0.55);
+    }
+
+    /* 5. Atrapa Corazones */
+    .hearts-arena {
+      position: relative;
+      width: 100%;
+      height: 295px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, rgba(184, 50, 68, 0.32) 0%, rgba(18, 6, 13, 0.9) 82%);
+      border: 1.5px solid rgba(245, 201, 123, 0.42);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .floating-heart {
+      position: absolute;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 10px rgba(184, 50, 68, 0.75));
+      transition: transform 0.12s ease;
+      will-change: transform, top, left;
+    }
+
+    .floating-heart:active {
+      transform: scale(1.25);
+    }
+
+    @keyframes popFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-40px) scale(1.35); }
+    }
+
+    .heart-burst {
+      position: absolute;
+      pointer-events: none;
+      font-weight: 700;
+      color: #f5c97b;
+      font-size: 1rem;
+      animation: popFade 0.65s ease-out forwards;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Scrollbar sutil en modales */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(245, 201, 123, 0.4);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terciopelo selection:text-crema">
+
+  <!-- Lienzos para nieve en el fondo y confeti festivo al desbloquear -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Banner discreto visible únicamente cuando MODO_PRUEBA = true -->
+  <div id="test-mode-banner" class="hidden relative z-20 bg-dorado/95 text-noche text-xs sm:text-sm font-medium text-center py-2 px-4 shadow-md">
+    🛠️ <strong>Modo Prueba activo:</strong> puedes autocompletar claves y reiniciar progreso para probar todo. Antes de enviársela a Lau, cambia <code class="bg-black/15 px-1.5 py-0.5 rounded">MODO_PRUEBA = false</code> en el código.
+  </div>
+
+  <!-- Contenedor principal -->
+  <div class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+
+    <!-- =======================================================================
+         ENCABEZADO Y BARRA DE PROGRESO
+         ======================================================================= -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-dorado text-xs sm:text-sm tracking-[0.22em] uppercase mb-4">
+        <span>✦ NUESTRO DICIEMBRE ✦</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-crema tracking-tight drop-shadow-md">
+        24 Días Contigo
+      </h1>
+
+      <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-crema/80 leading-relaxed font-light">
+        Cada día de diciembre guarda un pequeño detalle, una tarjeta física con su palabra secreta y una sorpresa pensada con todo mi cariño para ti, mi Lau.
+      </p>
+
+      <!-- Barra de progreso navideña -->
+      <div class="mt-6 max-w-md mx-auto glass-panel rounded-2xl p-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+          <span class="text-crema/90 font-medium flex items-center gap-1.5">
+            <span>🎁</span> Progreso navideño
+          </span>
+          <span id="progress-text" class="text-dorado font-semibold">0 de 24 regalos descubiertos</span>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-black/45 overflow-hidden border border-dorado/25 p-0.5">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-terciopelo via-dorado to-amber-200 transition-all duration-700 ease-out" style="width: 0%;"></div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-crema/70">
+          <span id="date-mode-label">🔑 Desbloqueo con palabra secreta</span>
+          <div class="flex items-center gap-2">
+            <!-- Botón Reiniciar progreso visible SOLO en MODO_PRUEBA -->
+            <button id="btn-reset-progress" type="button" class="hidden inline-flex items-center gap-1 text-rose-200 hover:text-dorado transition px-2.5 py-1 rounded-full bg-terciopelo/30 border border-dorado/25">
+              <span>↺</span> Reiniciar progreso
+            </button>
+            <button id="sound-toggle" type="button" class="inline-flex items-center gap-1 text-dorado/90 hover:text-dorado transition px-2.5 py-1 rounded-full bg-white/5 border border-dorado/20">
+              <span id="sound-icon">🔊</span>
+              <span id="sound-label">Sonido</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         CUADRITO ESPECIAL 1: CARTA DE INICIO (JUSTO ANTES DE LOS 24 DÍAS)
+         ======================================================================= -->
+    <section aria-label="Carta de inicio" class="mb-7 sm:mb-8">
+      <div id="carta-inicio-container"></div>
+    </section>
+
+    <!-- =======================================================================
+         CUADRÍCULA DE LOS 24 DÍAS DE DICIEMBRE
+         ======================================================================= -->
+    <main aria-label="Calendario de adviento de 24 días">
+      <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+        <!-- Generado dinámicamente por JavaScript -->
+      </div>
+    </main>
+
+    <!-- =======================================================================
+         CUADRITO ESPECIAL 2: CARTA DE FINALIZACIÓN (JUSTO DESPUÉS DE LOS 24 DÍAS)
+         ======================================================================= -->
+    <section aria-label="Carta de finalización" class="mt-7 sm:mt-8">
+      <div id="carta-final-container"></div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="mt-12 pt-6 border-t border-dorado/15 text-center text-xs sm:text-sm text-crema/65">
+      <p class="font-serif italic text-crema/85 text-base">
+        Hecho con todo mi cariño para celebrar cada día contigo, mi Lau ❤️
+      </p>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODAL PRINCIPAL (CLAVE, MINIJUEGOS, CARTAS ESPECIALES Y RECOMPENSAS)
+       ========================================================================= -->
+  <div id="main-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div id="modal-card" class="animate-modal relative w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scroll rounded-3xl glass-panel border-dorado/40 p-5 sm:p-7 text-crema">
+      <button id="modal-close-btn" type="button" aria-label="Cerrar" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-black/40 hover:bg-terciopelo/85 text-crema flex items-center justify-center transition text-lg">
+        ✕
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL DE DIÁLOGO / CONFIRMACIÓN (SIN alert() NI confirm())
+       ========================================================================= -->
+  <div id="dialog-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="animate-modal w-full max-w-sm rounded-3xl glass-panel border-dorado/40 p-6 text-center text-crema">
+      <div id="dialog-icon" class="text-4xl mb-3">🎄</div>
+      <h3 id="dialog-title" class="font-serif text-2xl font-bold text-dorado mb-2">Título</h3>
+      <p id="dialog-message" class="text-sm text-crema/85 leading-relaxed mb-6">Mensaje</p>
+      <div id="dialog-actions" class="flex items-center justify-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Notificación rápida tipo Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 bg-vino border border-dorado/55 text-crema text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl">
+    Mensaje
+  </div>
+
+  <script>
+    /* =========================================================================
+       ⭐ ZONA DE CONFIGURACIÓN FÁCIL — EDITA TUS CARTAS Y OPCIONES AQUÍ ⭐
+       ========================================================================= */
+
+    // Cambia a false ANTES de enviarle la página a Lau para ocultar las pistas de prueba
+    const MODO_PRUEBA = true;
+
+    // Si lo cambias a true, solo dejará abrir cada día a partir de su fecha en diciembre
+    const USAR_BLOQUEO_POR_FECHA = false;
+
+    // Año usado solo cuando USAR_BLOQUEO_POR_FECHA está en true
+    const ANIO_CALENDARIO = 2026;
+
+    // Clave interna para guardar el progreso en localStorage
+    const STORAGE_KEY = 'nuestro_diciembre_lau_progreso_v2';
+
+    // Carta especial ubicada ANTES del Día 1
+    const CARTA_INICIO = {
+      id: 'carta-inicio',
+      etiqueta: 'CARTA DE INICIO',
+      icono: '💌',
+      clave: 'BIENVENIDA',
+      pistaClave: 'Encuentra la clave secreta en tu sobre de bienvenida.',
+      titulo: 'Antes de empezar nuestro diciembre...',
+      subtitulo: 'Toca aquí para desbloquear mi carta de bienvenida',
+      saludo: 'Mi querida Lau,',
+      contenido: 'Hola, mi hermosa Lau: ¡Esta era la sorpresa que te venía preparando! Es un detalle que me nació del  corazón, pensado con toda la ilusión de compartir este pequeño juego contigo durante todo diciembre. Espero que lo disfrutes tanto como yo disfruté armándolo para ti. Quiero aprovechar para decirte lo mucho, pero muchísimo que te quiero, y hacerte saber que no quiero jugar contigo, sino amarte. Gracias por permitirme quererte tanto. ❤️ ',
+      firma: 'Con todo mi cariño Att : Daniel P ❤️',
+      cancionTitulo: '',
+      cancionUrl: ''
+    };
+
+    // Carta especial ubicada DESPUÉS del Día 24
+    const CARTA_FINAL = {
+      id: 'carta-final',
+      etiqueta: 'CARTA DE FINALIZACIÓN',
+      icono: '✨',
+      clave: 'SIEMPRE',
+      pistaClave: 'Encuentra la clave secreta en tu sobre final de diciembre.',
+      titulo: 'El cierre de nuestros 24 días',
+      subtitulo: 'Toca aquí para desbloquear mi carta de finalización',
+      saludo: 'Mi Lau hermosa,',
+      contenido: '¡Ya es Navidadddddd! Gracias por tu regalo, por tu amor y por permitirme ser parte de tu vida. Me da mucha felicidad haber llegado hasta acá.\n\nEspero que este juego te haya gustado; por mi parte, lo disfruté muchísimo. Quizás se me pasaron algunos detalles, como el tipo de música, pero la intención fue decirte cosas que pienso y que a veces no sé cómo decirte. Soy un hombre de pocas palabras, así que solo me queda agradecerte por todo lo que has hecho por mí: por tu amor, tu carisma y tu compañía.\n\nNo me cansaré de decirte que te quierooooo y te amooooo; eres mi princesa y te ganaste mi corazón. Espero que termines de disfrutar mucho. Gracias por todo, nos veremos en enero; te extrañaré, mi hermosa paramona. ❤️',
+      firma: 'Siempre contigo ❤️',
+      cancionTitulo: '',
+      cancionUrl: ''
+    };
+
+    /* =========================================================================
+       🎁 ARREGLO DE LOS 24 DÍAS DE DICIEMBRE (YA CORREGIDO Y COMPLETO)
+       ========================================================================= */
+    const DIAS = [
+      {
+        dia: 1,
+        icono: '🎄',
+        clave: 'PAPOI1',
+        pistaClave: 'Busca la palabra subrayada en tu tarjeta física del 1 de diciembre.',
+        titulo: 'El comienzo de nuestro diciembre',
+        mensaje: '¡Bienvenida a nuestro calendario de adviento, mi Lau!\n\nQuise preparar estos 24 días porque cada momento contigo merece celebrarse. No importa qué tan grande o pequeño sea el detalle de cada día: todos llevan un pedacito de lo feliz que me haces.',
+        regalo: 'Tu primer regalito te espera hoy para endulzar el inicio del mes. ¡Abre el paquete #1! 🍫✨',
+        cancionTitulo: 'Escuchar nuestra canción de inicio 🎵',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/77J6wE54qpAb2iGegfCVFu?si=7f2049ffa19e4240',
+        juego: {
+          tipo: 'raspa',
+          textoOculto: '¡Primer deseo navideño desbloqueado: 24 días llenos de amor contigo! 💛'
+        }
+      },
+      {
+        dia: 2,
+        icono: '☕',
+        clave: 'LAU',
+        pistaClave: 'Mira en la esquina inferior de tu tarjeta de hoy.',
+        titulo: 'Pequeños recuerdos que amo',
+        mensaje: 'Me encanta cómo hasta los planes más simples se vuelven mis favoritos cuando estoy contigo.\n\nGracias por las risas, las charlas eternas y por ser mi persona favorita; la quiero mucho, mi Lau hermosa.',
+        regalo: 'Vale por una tarde de café, postre y cero prisas… además del detalle envuelto de hoy. ☕🥐',
+        cancionTitulo: 'Canción para una tarde juntos 🎶',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/1COG3DCdxuoP3QeXoyzszu?si=f63727efea6644bb',
+        juego: {
+          tipo: 'trivia',
+          pregunta: '¿Qué es lo que más me gusta hacer cuando estamos juntos en un día frío?',
+          opciones: [
+            'Ver una película abrazados con algo rico para tomar',
+            'Hacer fila en el banco',
+            'Limpiar la cocina en silencio',
+            'Madrugar un domingo a las 5 a.m.'
+          ],
+          indiceCorrecto: 0,
+          mensajeError: 'Mmm… casi, mi Lau 😄 Piensa en el plan más acogedor y vuelve a intentar.'
+        }
+      },
+      {
+        dia: 3,
+        icono: '🧸',
+        clave: 'HERMOSA',
+        pistaClave: 'La clave está escrita detrás del corazón en tu tarjeta física.',
+        titulo: 'Nadie tan alegre como tú',
+        mensaje: 'Así como acabas de encontrar cada pareja en este juego, siento que encontrarte a ti fue la mejor coincidencia de mi vida.\n\nGracias por complementar mis días con tanta ternura y alegría.',
+        regalo: 'Abre tu regalito #3: un detallito para que te acuerdes de mí. 🧸❤️',
+        cancionTitulo: 'Escuchar la canción del día 3 🎶',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/6QDbrhZDKku58X7iv7cKKr?si=c8abf6657fd54852',
+        juego: {
+          tipo: 'memoria',
+          emojis: ['❤️', '🎄', '🎁', '⭐', '☕', '🧸']
+        }
+      },
+      {
+        dia: 4,
+        icono: '✨',
+        clave: 'AGATA4',
+        pistaClave: 'Palabra secreta anotada al final de la tarjeta de hoy.',
+        titulo: 'La esencia de tu alegría',
+        mensaje: 'Incluso en los días cansados, basta con ver tu sonrisa o leer un mensaje tuyo para que todo mejore.\n\nNunca cambies tu esencia, incluso en los días malos. Gracias por ser tú misma ❤️.',
+        regalo: 'Tu detalle del día #4 está listo para brillar tanto como tú. ✨💫',
+        cancionTitulo: 'Una canción que me recuerda a ti 🎧',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/5981zpjMYeKGoEQ6K9794L?si=114c601f0b2a4ea6',
+        juego: {
+          tipo: 'palabra',
+          palabraSecreta: 'SONRISA',
+          pistaJuego: 'Es lo primero tuyo que me enamora todos los días (7 letras).'
+        }
+      },
+      {
+        dia: 5,
+        icono: '💌',
+        clave: 'CILANTRO',
+        pistaClave: 'Busca la palabra encerrada en un círculo en tu tarjeta del día 5.',
+        titulo: 'Mi corazón siempre es tuyo',
+        mensaje: '¡Los atrapaste todos! Aunque la verdad no hacía falta esforzarse mucho, porque ya estás atrapada en una parte de mi corazón.\n\nGracias por estar atenta a mí y cuidarme, por estar conmigo en las buenas y en las malas. Por eso te quiero, y por mucho más.',
+        regalo: 'Regalito #5 desbloqueado: abre tu paquete de hoy y prepárate para un abrazo gigante. 💌🌹',
+        cancionTitulo: 'Dale play a esta dedicatoria ❤️',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/68bks3tWeK6NYq30goSWFf?si=60afdc9c3a614189',
+        juego: {
+          tipo: 'corazones',
+          meta: 8,
+          instruccion: 'Atrapa 8 corazones flotantes para romper el sello de tu carta de hoy.'
+        }
+      },
+      {
+        dia: 6,
+        icono: '🕯️',
+        clave: 'LAUUUU6',
+        pistaClave: 'Busca la palabra clave escrita en tu tarjeta del día 6.',
+        titulo: 'Luz cálida en diciembre',
+        mensaje: 'Hoy quiero recordarte lo especial que eres para mí y lo mucho que me gusta estar contigo. Los recuerdos que hemos construido los llevo en el corazón. ¡Muchas gracias!',
+        regalo: 'Algo que te gusta mucho 🕯️',
+        cancionTitulo: 'Escuchar la canción del día 6 🎵',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/0CXEPVeQDLgDBfvcsQpXq1?si=790ed8e7ea44415a',
+        juego: {
+          tipo: 'raspa',
+          textoOculto: 'Bajo esta capa dorada hay un abrazo eterno y tu sorpresa del día 6 ✨'
+        }
+      },
+      {
+        dia: 7,
+        icono: '🌟',
+        clave: 'TALCO',
+        pistaClave: 'Busca la palabra clave en tu tarjeta de la Noche de Velitas.',
+        titulo: 'Noche de deseos contigo',
+        mensaje: 'Gracias por dejarte ayudar, me alegra tenerte. Hoy agradezco a Dios por tu vida y por haberte conocido. No me cansaré de quererte conquistar. Gracias por iluminar mis días oscuros.',
+        regalo: 'Rima con pecueca... ¿qué es? 👀 Abre tu sorpresa #7. 🕯️🌟',
+        cancionTitulo: 'Música para esta noche especial 🎵',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/3CvNd2g5z3ThqNXOcqPGFL?si=f7af3d47e92940c0',
+        juego: {
+          tipo: 'trivia',
+          pregunta: '¿Qué comimos en nuestra primera salida?',
+          opciones: [
+            'Arepa quesuda',
+            'Pan con queso',
+            'Hamburguesa',
+            'Helado'
+          ],
+          indiceCorrecto: 0,
+          mensajeError: '¡Casi! Haz memoria de nuestra primera salida, amor 💕'
+        }
+      },
+      {
+        dia: 8,
+        icono: '🎀',
+        clave: 'CHIPRE',
+        pistaClave: 'Encuentra la clave secreta en tu tarjeta del día 8.',
+        titulo: 'Un detalle con moño dorado',
+        mensaje: 'Traigo el recuerdo de Chipre, donde me ayudaste a no rendirme. Gracias por tener una familia tan hermosa y aceptarme en tu hogar. Me encanta consentirte y verte feliz; te mando muchos besos y abrazos. ¡Hoy te toca disfrutar este detalle!',
+        regalo: 'Abre el paquete #8 con mucho cariño. 🎀',
+        cancionTitulo: 'Escuchar la canción del día 8 🎶',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/4Jr2cHZaIe1rmdVlc5efIy?si=f8110d6a70b14cdf',
+        juego: {
+          tipo: 'memoria',
+          emojis: ['🎀', '🌟', '🍫', '🌹', '🕯️', '💍']
+        }
+      },
+      {
+        dia: 9,
+        icono: '🍫',
+        clave: 'MEGABUS',
+        pistaClave: 'Mira la palabra clave en tu tarjeta física del 9 de diciembre.',
+        titulo: 'Tan dulce como tú',
+        mensaje: 'En las buenas y en las malas estás ahí; nunca cambies tu forma de ser. Gracias por estar incondicionalmente, este detalle es para ti. Hoy te mereces un gusto delicioso y muchos besos.',
+        regalo: 'Tu antojo dulce favorito te espera hoy. 🍫🍓',
+        cancionTitulo: 'Escuchar la canción del día 9 🎵',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/6E8rFM84vwRGoww4ELM2KV?si=846e5ed9926f48b2',
+        juego: {
+          tipo: 'palabra',
+          palabraSecreta: 'DULZURA',
+          pistaJuego: 'Una cualidad tuya que me derrite todos los días (7 letras).'
+        }
+      },
+      {
+        dia: 10,
+        icono: '🎶',
+        clave: 'IDIME',
+        pistaClave: 'Busca la palabra secreta en la tarjeta #10.',
+        titulo: 'Tu compañerismo al 100%',
+        mensaje: 'Tu compañerismo y tu ayuda siempre se destacan. Gracias por tenerme paciencia y enseñarme; gran parte de lo que soy ha sido gracias a ti. Te quiero mucho.',
+        regalo: 'Dale play a la canción y abre tu detalle del día 10. 🎧',
+        cancionTitulo: 'Escuchar la canción del día 10 🎶',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/3ydweVPwq9PCEVJ8WwqT6u?si=917681e56e0e4d21',
+        juego: {
+          tipo: 'corazones',
+          meta: 8,
+          instruccion: 'Atrapa 8 corazones al ritmo de nuestro amor para abrir tu carta.'
+        }
+      },
+      {
+        dia: 11,
+        icono: '🌙',
+        clave: 'CORAZÓN',
+        pistaClave: 'Revisa tu tarjeta física del día 11.',
+        titulo: 'Mi calma en el desequilibrio',
+        mensaje: 'Eres mi calma, mi refugio y mi lugar seguro. Hoy agradezco por tenerte en mi camino; gracias por ser mi polo a tierra y aterrizarme. Gracias por todo ello.',
+        regalo: 'Un detalle pensado en lo que eres. 🌙✨',
+        cancionTitulo: 'Escuchar la canción del día 11 🌙',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/6G0O6H2hxzXK0gzM7dgfgC?si=b8a9660481e94c2e',
+        juego: {
+          tipo: 'raspa',
+          textoOculto: 'Te quiero de aquí a la luna y de regreso mil veces 🌙💛'
+        }
+      },
+      {
+        dia: 12,
+        icono: '❄️',
+        clave: 'MAXIMUS',
+        pistaClave: 'Encuentra la clave en tu tarjeta del 12 de diciembre.',
+        titulo: '¡Ya vamos por la mitad!',
+        mensaje: '¡SOY MAXIMUS! Jajajaja. Gracias por sacarme cada día una risa; aun en tus momentos tristes, siempre estás para dar tu apoyo y amor. Estoy tratando de estar más presente y pendiente, solo permítemelo. Además, ¿esta travesía apenas comienza? ¿Qué dices?... Todavía quedan muchas sorpresas por descubrir juntos.',
+        regalo: '¡Regalo especial de mitad de calendario! 🎁❄️',
+        cancionTitulo: 'Escuchar la canción del día 12 ❄️',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/70JnnNNAxPjvZGPwjJfX47?si=c0e4f127429d4d5a',
+        juego: {
+          tipo: 'trivia',
+          pregunta: '¿Cuál consideras que ha sido la experiencia más loca que hemos vivido?',
+          opciones: [
+            'La salida con Pilar jajajaj',
+            'El daño del tubo del agua',
+            'Las arañas de la casa jajajaj',
+            'Ninguna de las anteriores'
+          ],
+          indiceCorrecto: 0,
+          mensajeError: 'Jaja no te hagas, ¡tú sabes cuál es la respuesta correcta! ❤️'
+        }
+      },
+      {
+        dia: 13,
+        icono: '📸',
+        clave: 'SNM',
+        pistaClave: 'Mira la palabra secreta escrita en tu tarjeta #13.',
+        titulo: 'Llamado de SNM',
+        mensaje: 'Vales oro. Gracias por acompañarme y ayudarme en cada caso loco como los PT y PTT; gracias por los buenos recuerdos, por cada tarde trabajada y disfrutada, y por cada locura. En definitiva, te quiero mucho.',
+        regalo: '¡Adivinaaaaaa! 📸❤️',
+        cancionTitulo: '',
+        cancionUrl: '',
+        juego: {
+          tipo: 'memoria',
+          emojis: ['📸', '❤️', '✈️', '🌅', '🍿', '🥰']
+        }
+      },
+      {
+        dia: 14,
+        icono: '🌹',
+        clave: 'ENAMORADO',
+        pistaClave: 'Busca la clave en tu tarjeta del día 14.',
+        titulo: 'Porque te mereces flores siempre',
+        mensaje: 'Curiosamente me terminé enamorando más de lo que te imaginaste. Sé que no es 14 de febrero, pero ya casi pasamos por allá. Paso a recordarte lo hermosa, resiliente, fuerte y comprensiva que eres; no cambies. TQM.',
+        regalo: 'Te mereces este detalle y muchos más. 🌹✨',
+        cancionTitulo: 'Escuchar la canción del día 14 🌹',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/2in1gSZtv2lRbcZUmN9aAl?si=7cc0734de8524f4d',
+        juego: {
+          tipo: 'palabra',
+          palabraSecreta: 'HERMOSA',
+          pistaJuego: 'Lo que pienso cada vez que te veo arreglada… y recién levantada (7 letras).'
+        }
+      },
+      {
+        dia: 15,
+        icono: '🍦',
+        clave: 'HELADO',
+        pistaClave: 'La palabra está anotada en tu tarjeta física #15.',
+        titulo: 'Una tarde de heladossss',
+        mensaje: 'Un heladito rikito rikito hahaha. Por más helados juntos, sean de 1 o de 10 pesos; disfruto muchísimo compartir contigo. Muchas gracias por permitirme consentirte.',
+        regalo: 'Vale por un helado rikito rikito. 🍦🎬',
+        cancionTitulo: 'Escuchar la canción del día 15 🍦',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/1MsznX3wuvwOsfLZwBgcnP?si=573dba1cdea04bdd',
+        juego: {
+          tipo: 'corazones',
+          meta: 8,
+          instruccion: 'Atrapa 8 corazones para desbloquear tu plan y tu regalo de hoy.'
+        }
+      },
+      {
+        dia: 16,
+        icono: '🔔',
+        clave: 'OJITOS CARIÑOSITOS',
+        pistaClave: 'Busca la palabra clave en tu tarjeta del 16 de diciembre.',
+        titulo: 'La magia de tus ojos',
+        mensaje: 'Empieza la recta final hacia Navidad y no existe mejor compañía para celebrarla que tú. Tus ojos me atrapan, tu belleza me atrae… eres tantas cosas buenas.',
+        regalo: '¡Abre tu sorpresa del día 16! 🔔🎄',
+        cancionTitulo: 'Canción especial para hoy 🔔',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/0SRddBTphQwQcfqw4Br1uX?si=ba9701430cd64b52',
+        juego: {
+          tipo: 'raspa',
+          textoOculto: 'Empiezan las novenas y mi mejor regalo ya está conmigo 🎄❤️'
+        }
+      },
+      {
+        dia: 17,
+        icono: '🧁',
+        clave: 'LOPLAU9',
+        pistaClave: 'Encuentra la clave secreta en tu tarjeta #17.',
+        titulo: 'Un antojito para consentirte',
+        mensaje: 'Día 17 y no paran los regalos. Sé que es pequeño, pero va con mucho amor; espero haberte sacado una sonrisa este día y recordarte que me encanta verte feliz.',
+        regalo: '¡Hora de abrir el paquete #17! 🧁✨',
+        cancionTitulo: 'Escuchar la canción del día 17 🧁',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/7E6LWDOm7duh7iXF3is22H?si=83a891bddca74f76',
+        juego: {
+          tipo: 'trivia',
+          pregunta: '¿Quién gana siempre cuando discutimos sobre quién ama más a quién?',
+          opciones: [
+            'Yo te amo más (sin discusión posible ❤️)',
+            'Nadie, es un empate técnico eterno',
+            'El vecino',
+            'El gato'
+          ],
+          indiceCorrecto: 0,
+          mensajeError: '¡Ey! Tú sabes que hoy mando yo en esta trivia 😄 Intenta de nuevo.'
+        }
+      },
+      {
+        dia: 18,
+        icono: '🧣',
+        clave: 'PARDAN7',
+        pistaClave: 'Revisa tu tarjeta del 18 de diciembre.',
+        titulo: 'Tu fortaleza y resiliencia',
+        mensaje: 'Eres una persona fuerte e independiente; aunque la vida haya sido dura contigo, tú has salido adelante y eso se destaca, te admiro por eso. Siempre cuentas conmigo y recuerda: si hace frío afuera, siempre tendrás mis brazos para abrigarte. Gracias por hacer mi vida tan bonita.',
+        regalo: 'Otro detalle para alguien que vale la pena. 🧣☕',
+        cancionTitulo: 'Escuchar la canción del día 18 🧣',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/6VsV36M10bDD7GkhqfyKme?si=31412e9dc3d54439',
+        juego: {
+          tipo: 'memoria',
+          emojis: ['🧣', '🧤', '❄️', '☕', '🔥', '❤️']
+        }
+      },
+      {
+        dia: 19,
+        icono: '🦋',
+        clave: 'PRINCESA',
+        pistaClave: 'Busca la palabra en tu tarjeta del día 19.',
+        titulo: 'Mi princesa',
+        mensaje: 'Me gusta tratarte como mi princesa. Normalmente no soy tan romántico, pero es algo que me ha nacido en los últimos meses. Además, pasa el tiempo y todavía me da la misma emoción verte llegar, escuchar tu voz y tomar tu mano.',
+        regalo: '¡Otro regalitooooo! 🦋💛',
+        cancionTitulo: 'Escuchar la canción del día 19 🦋',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/1uwPEGzopXl9KawQR1JGXq?si=e4ca4397f00a4dfc',
+        juego: {
+          tipo: 'palabra',
+          palabraSecreta: 'ABRAZO',
+          pistaJuego: 'Mi lugar favorito en el mundo entero cuando estoy contigo (6 letras).'
+        }
+      },
+      {
+        dia: 20,
+        icono: '💫',
+        clave: 'RUSELL',
+        pistaClave: 'Palabra secreta en tu tarjeta del 20 de diciembre.',
+        titulo: 'Mi nombre es Russell y soy un guía explorador',
+        mensaje: 'En definitiva es una frase muy graciosa y refleja tu esencia y alegría. Sé que ya falta muy poco para Navidad y es muy probable que estemos compartiendo este domingo. Conociéndome, ando ansioso por haber llegado al día 20. Gracias por todo lo que hemos compartido este año; me llena el corazón de gratitud y alegría.',
+        regalo: '¡Tu sorpresa #20 está lista! 💫🎁',
+        cancionTitulo: 'Escuchar la canción del día 20 💫',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/2JCXcyMXlVywgDJT86wWZW?si=6c403a3934c64e57',
+        juego: {
+          tipo: 'corazones',
+          meta: 8,
+          instruccion: 'Atrapa 8 corazones brillantes para abrir la sorpresa del día 20.'
+        }
+      },
+      {
+        dia: 21,
+        icono: '🍪',
+        clave: 'MOMENTOS',
+        pistaClave: 'Mira la clave secreta en tu tarjeta del día 21.',
+        titulo: 'Pequeños grandes momentos',
+        mensaje: 'Sin darme cuenta, tenemos muchos lindos recuerdos; ha habido momentos fáciles y difíciles, pero esas situaciones nos ayudaron a vivir nuevas experiencias y aprender de ellas. Me encanta nuestra complicidad, nuestras bromas internas y cómo juntos convertimos cualquier rato en una fiesta.',
+        regalo: 'Abre el detallito #21 y disfrútalo mucho. 🍪🥛',
+        cancionTitulo: 'Escuchar la canción del día 21 🍪',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/3eJMSq78dDaFb7VvhNFnq6?si=df9a85f89d5d4b98',
+        juego: {
+          tipo: 'raspa',
+          textoOculto: 'Contigo todos los días saben a hogar y felicidad 🍪✨'
+        }
+      },
+      {
+        dia: 22,
+        icono: '🥂',
+        clave: 'FELICES',
+        pistaClave: 'Busca la palabra en tu tarjeta del 22 de diciembre.',
+        titulo: 'Brindo por nosotros',
+        mensaje: 'Por todo lo que hemos vivido, por lo que aprendimos juntos y por todo lo hermoso que viene para los dos.',
+        regalo: '¡Salud por nosotros! Abre tu regalo #22. 🥂✨',
+        cancionTitulo: 'Canción para brindar juntos 🥂',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/4khWEpnaijN0G1x019Uzdr?si=e75d9c0469a648c6',
+        juego: {
+          tipo: 'trivia',
+          pregunta: '¿Qué es lo mejor que me pasó este año?',
+          opciones: [
+            'Compartir mi vida y mis días contigo ❤️',
+            'Encontrar una moneda en el sofá',
+            'No perder el bus un lunes',
+            'Comer sopa tibia'
+          ],
+          indiceCorrecto: 0,
+          mensajeError: '¡Vamos amor, esta es la más fácil de todas! Intenta de nuevo 🥰'
+        }
+      },
+      {
+        dia: 23,
+        icono: '🎅',
+        clave: 'CORAZON',
+        pistaClave: 'Busca la clave escrita en tu tarjeta de la víspera.',
+        titulo: 'A un suspiro de Navidad',
+        mensaje: 'Mañana es el gran día de Navidad y mi partida temporal a Bga. Aprovechando el último día, hoy quería darte un adelanto lleno de amor y recordarte que eres mi persona favorita en Pereira y Manizales (especifico porque si digo de todo el mundo, dices: "yo no soy su persona favorita", jajajaja, acá alegándole con amor).',
+        regalo: 'Penúltimo regalito del calendario… ¡ya casi llegamos al 24! 🎅🎁',
+        cancionTitulo: 'Escuchar la canción del día 23 🎅',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/3eB9M6owEHwk4nNrZRNUwd?si=8e6fd676b3684740',
+        juego: {
+          tipo: 'memoria',
+          emojis: ['🎅', '🦌', '🎄', '🎁', '🔔', '❤️']
+        }
+      },
+      {
+        dia: 24,
+        icono: '🎁',
+        clave: 'MUCHAS GRACIAS',
+        pistaClave: 'La última palabra secreta te espera en tu tarjeta de Nochebuena.',
+        titulo: '¡Feliz Navidad, mi Lauuuu! ❤️',
+        mensaje: '¡Llegamos al día 24!\n\nGracias por haber jugado conmigo cada día de este mes, por leer mis cartas y por regalarme el mejor año de mi vida.\n\nNo importa cuántos regalos haya debajo del árbol: el mejor regalo que pude recibir siempre vas a ser tú. Tu amor, tu compañía y tu apoyo son algo por lo que siempre estaré agradecido. ¡Feliz Navidad, te amo con todo mi corazón!',
+        regalo: 'Este es un pequeño regalo; gracias por aceptármelo y espero que sea el primero de muchos más. Recibe el abrazo más largo de todos. 🎁🎄❤️',
+        cancionTitulo: 'Nuestra canción de Navidad ✨🎶',
+        cancionUrl: 'https://open.spotify.com/intl-es/track/0bYg9bo50gSsH3LtXe2SQn?si=30fff28f1ae54a22',
+        juego: {
+          tipo: 'corazones',
+          meta: 8,
+          instruccion: 'Atrapa los últimos 8 corazones navideños para abrir tu gran carta de Nochebuena.'
+        }
+      }
+    ];
+
+    /* =========================================================================
+       FIN DE LA ZONA DE CONFIGURACIÓN — LÓGICA DE LA APLICACIÓN
+       ========================================================================= */
+
+    // Estado global sincronizado con localStorage
+    const state = {
+      completados: [],       // Números de días completados (1..24)
+      cartasAbiertas: [],    // IDs de cartas especiales desbloqueadas ('carta-inicio', 'carta-final')
+      sonidoActivo: true,
+      activeCleanup: null    // Función de limpieza al cerrar minijuegos
+    };
+
+    // Referencias principales del DOM
+    const elGrid = document.getElementById('calendar-grid');
+    const elInicioWrap = document.getElementById('carta-inicio-container');
+    const elFinalWrap = document.getElementById('carta-final-container');
+    const elProgressText = document.getElementById('progress-text');
+    const elProgressBar = document.getElementById('progress-bar');
+    const elMainModal = document.getElementById('main-modal');
+    const elModalContent = document.getElementById('modal-content');
+    const elModalCloseBtn = document.getElementById('modal-close-btn');
+    const elDialogModal = document.getElementById('dialog-modal');
+    const elToast = document.getElementById('toast');
+
+    /* -------------------------------------------------------------------------
+       AUDIO SUTIL CON WEB AUDIO API (SIN ARCHIVOS EXTERNOS)
+       ------------------------------------------------------------------------- */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!state.sonidoActivo) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.08, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {
+        // Silencioso si el navegador bloquea el audio
+      }
+    }
+
+    function playClickSound() {
+      playTone(540, 0.08, 'sine', 0.06);
+    }
+
+    function playErrorSound() {
+      playTone(230, 0.16, 'triangle', 0.07, 0);
+      playTone(190, 0.18, 'triangle', 0.07, 0.1);
+    }
+
+    function playSuccessSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, i) => playTone(n, 0.28, 'sine', 0.09, i * 0.08));
+    }
+
+    /* -------------------------------------------------------------------------
+       VALIDACIÓN INTELIGENTE DE CLAVES, PERSISTENCIA Y UTILIDADES
+       ------------------------------------------------------------------------- */
+    function normalizarClave(txt) {
+      return String(txt || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .trim()
+        .replace(/\s+/g, ' ');
+    }
+
+    function escaparHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatearParrafos(texto) {
+      return String(texto || '')
+        .split(/\n\s*\n/)
+        .map((p) => `<p class="mb-4 last:mb-0 leading-relaxed whitespace-pre-line">${escaparHTML(p.trim())}</p>`)
+        .join('');
+    }
+
+    function cargarProgreso() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (Array.isArray(parsed.completados)) state.completados = parsed.completados;
+            if (Array.isArray(parsed.cartasAbiertas)) state.cartasAbiertas = parsed.cartasAbiertas;
+          }
+        }
+      } catch (e) {
+        state.completados = [];
+        state.cartasAbiertas = [];
+      }
+    }
+
+    function guardarProgreso() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            completados: state.completados,
+            cartasAbiertas: state.cartasAbiertas
+          })
+        );
+      } catch (e) {
+        // Ignorar si localStorage no está disponible
+      }
+    }
+
+    function marcarDiaCompletado(numeroDia) {
+      if (!state.completados.includes(numeroDia)) {
+        state.completados.push(numeroDia);
+        guardarProgreso();
+        renderizarCalendario();
+        actualizarProgresoUI();
+      }
+    }
+
+    function marcarCartaEspecialAbierta(cartaId) {
+      const esPrimeraVez = !state.cartasAbiertas.includes(cartaId);
+      if (esPrimeraVez) {
+        state.cartasAbiertas.push(cartaId);
+        guardarProgreso();
+        renderizarCartasEspeciales();
+      }
+      return esPrimeraVez;
+    }
+
+    function estaBloqueadoPorFecha(numeroDia) {
+      if (!USAR_BLOQUEO_POR_FECHA) return false;
+      const hoy = new Date();
+      // Mes 11 en JavaScript corresponde a diciembre (0 = enero, 11 = diciembre)
+      const fechaObjetivo = new Date(ANIO_CALENDARIO, 11, numeroDia, 0, 0, 0);
+      return hoy < fechaObjetivo;
+    }
+
+    let toastTimer = null;
+    function mostrarToast(mensaje) {
+      elToast.textContent = mensaje;
+      elToast.classList.remove('opacity-0', 'translate-y-2');
+      elToast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        elToast.classList.remove('opacity-100', 'translate-y-0');
+        elToast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    /* -------------------------------------------------------------------------
+       DIÁLOGO PERSONALIZADO (SIN alert() NI confirm())
+       ------------------------------------------------------------------------- */
+    function abrirDialogo({ icono = '🎄', titulo, mensaje, botones = [] }) {
+      document.getElementById('dialog-icon').textContent = icono;
+      document.getElementById('dialog-title').textContent = titulo;
+      document.getElementById('dialog-message').textContent = mensaje;
+      const actionsEl = document.getElementById('dialog-actions');
+      actionsEl.innerHTML = '';
+
+      botones.forEach((btn) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = btn.texto;
+        b.className = btn.clase || 'btn-gold px-5 py-2.5 rounded-xl text-sm';
+        b.addEventListener('click', () => {
+          cerrarDialogo();
+          if (typeof btn.onClick === 'function') btn.onClick();
+        });
+        actionsEl.appendChild(b);
+      });
+
+      elDialogModal.classList.remove('hidden');
+      elDialogModal.classList.add('flex');
+    }
+
+    function cerrarDialogo() {
+      elDialogModal.classList.add('hidden');
+      elDialogModal.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------------
+       RENDERIZADO: INTERFAZ GENERAL, CARTAS ESPECIALES Y CUADRÍCULA DE 24 DÍAS
+       ------------------------------------------------------------------------- */
+    function inicializarModoUI() {
+      const dateModeLabel = document.getElementById('date-mode-label');
+      dateModeLabel.textContent = USAR_BLOQUEO_POR_FECHA
+        ? '📅 Se desbloquea en su fecha + palabra clave'
+        : '🔑 Desbloqueo con palabra secreta';
+
+      if (MODO_PRUEBA) {
+        document.getElementById('test-mode-banner').classList.remove('hidden');
+        document.getElementById('btn-reset-progress').classList.remove('hidden');
+      }
+    }
+
+    function actualizarProgresoUI() {
+      const total = DIAS.length;
+      const hechos = state.completados.length;
+      const pct = Math.round((hechos / total) * 100);
+      elProgressText.textContent = `${hechos} de ${total} regalos descubiertos`;
+      elProgressBar.style.width = `${pct}%`;
+    }
+
+    function construirTarjetaSobreEspecial(carta) {
+      const abierta = state.cartasAbiertas.includes(carta.id);
+
+      const estadoBadge = abierta
+        ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-dorado/25 text-dorado border border-dorado/60 text-xs font-semibold whitespace-nowrap">📖 Carta abierta</span>`
+        : `<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/40 text-crema/90 border border-dorado/40 text-xs font-medium whitespace-nowrap">🔒 Ingresar clave</span>`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `envelope-card ${abierta ? 'envelope-card-unlocked' : ''} w-full rounded-3xl p-5 sm:p-6 text-left focus:outline-none focus:ring-2 focus:ring-dorado`;
+      btn.setAttribute('aria-label', `${carta.etiqueta}: ${carta.titulo}`);
+
+      btn.innerHTML = `
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <!-- Sello de lacre con el icono -->
+            <div class="wax-seal" aria-hidden="true">
+              <span class="text-2xl drop-shadow">${carta.icono}</span>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-dorado font-semibold">
+                <span>✦</span>
+                <span>${escaparHTML(carta.etiqueta)}</span>
+              </div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-crema mt-0.5 leading-snug">
+                ${escaparHTML(carta.titulo)}
+              </h2>
+              <p class="text-xs sm:text-sm text-crema/75 mt-1">
+                ${escaparHTML(carta.subtitulo)}
+              </p>
+            </div>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-dorado/15">
+            ${estadoBadge}
+            <span class="text-[11px] text-dorado/75 hidden sm:inline">${abierta ? 'Toca para volver a leerla' : 'Sobre sellado con lacre'}</span>
+          </div>
+        </div>
+      `;
+
+      btn.addEventListener('click', () => {
+        playClickSound();
+        manejarClickCartaEspecial(carta);
+      });
+
+      return btn;
+    }
+
+    function renderizarCartasEspeciales() {
+      elInicioWrap.innerHTML = '';
+      elInicioWrap.appendChild(construirTarjetaSobreEspecial(CARTA_INICIO));
+
+      elFinalWrap.innerHTML = '';
+      elFinalWrap.appendChild(construirTarjetaSobreEspecial(CARTA_FINAL));
+    }
+
+    function obtenerEtiquetaJuego(tipo) {
+      const mapa = {
+        raspa: 'Raspa y Gana',
+        trivia: 'Trivia',
+        memoria: 'Memoria',
+        palabra: 'Palabra Secreta',
+        corazones: 'Atrapa Corazones'
+      };
+      return mapa[tipo] || 'Sorpresa';
+    }
+
+    function renderizarCalendario() {
+      elGrid.innerHTML = '';
+
+      DIAS.forEach((item) => {
+        const completado = state.completados.includes(item.dia);
+        const bloqueadoFecha = !completado && estaBloqueadoPorFecha(item.dia);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-label', `Día ${item.dia} de diciembre`);
+
+        let estadoClase = 'day-card-available';
+        let badgeHtml = `<span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/35 text-dorado/95 border border-dorado/30">🔑 Abrir</span>`;
+        let estadoIcono = '🔒';
+
+        if (completado) {
+          estadoClase = 'day-card-completed';
+          badgeHtml = `<span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-dorado/25 text-dorado font-semibold border border-dorado/55">❤️ Abierto</span>`;
+          estadoIcono = '✨';
+        } else if (bloqueadoFecha) {
+          estadoClase = 'day-card-locked';
+          badgeHtml = `<span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-black/45 text-crema/55">⏳ ${item.dia} Dic</span>`;
+          estadoIcono = '🔒';
+        }
+
+        card.className = `day-card ${estadoClase} rounded-2xl p-3.5 sm:p-4 flex flex-col items-center justify-between min-h-[132px] sm:min-h-[146px] text-center focus:outline-none focus:ring-2 focus:ring-dorado`;
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between text-xs">
+            <span class="font-serif text-lg sm:text-xl font-bold ${completado ? 'text-dorado' : 'text-crema/95'}">${item.dia}</span>
+            <span class="text-sm opacity-90" aria-hidden="true">${estadoIcono}</span>
+          </div>
+          <div class="text-3xl sm:text-4xl my-1.5 transform transition-transform duration-300 ${bloqueadoFecha ? 'grayscale opacity-60' : ''}">
+            ${item.icono}
+          </div>
+          <div class="w-full flex justify-center">
+            ${badgeHtml}
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          playClickSound();
+          manejarClickDia(item);
+        });
+
+        elGrid.appendChild(card);
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       GESTIÓN DEL MODAL PRINCIPAL
+       ------------------------------------------------------------------------- */
+    function ejecutarLimpiezaActiva() {
+      if (typeof state.activeCleanup === 'function') {
+        try {
+          state.activeCleanup();
+        } catch (e) {
+          // Ignorar errores de limpieza
+        }
+        state.activeCleanup = null;
+      }
+    }
+
+    function abrirModal(html) {
+      ejecutarLimpiezaActiva();
+      elModalContent.innerHTML = html;
+      elMainModal.classList.remove('hidden');
+      elMainModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modal-card').scrollTop = 0;
+    }
+
+    function cerrarModal() {
+      ejecutarLimpiezaActiva();
+      elMainModal.classList.add('hidden');
+      elMainModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    elModalCloseBtn.addEventListener('click', cerrarModal);
+    elMainModal.addEventListener('click', (e) => {
+      if (e.target === elMainModal) cerrarModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!elDialogModal.classList.contains('hidden')) cerrarDialogo();
+        else if (!elMainModal.classList.contains('hidden')) cerrarModal();
+      }
+    });
+
+    /* -------------------------------------------------------------------------
+       FLUJO DE CARTAS ESPECIALES (INICIO Y FINALIZACIÓN)
+       ------------------------------------------------------------------------- */
+    function manejarClickCartaEspecial(carta) {
+      if (state.cartasAbiertas.includes(carta.id)) {
+        mostrarCartaEspecial(carta, false);
+        return;
+      }
+      abrirModalClaveEspecial(carta);
+    }
+
+    function abrirModalClaveEspecial(carta) {
+      const bloquePrueba = MODO_PRUEBA
+        ? `
+          <div class="mt-4 p-3 rounded-xl bg-dorado/15 border border-dorado/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-dorado">🛠️ Prueba — Clave: <strong class="font-mono bg-black/35 px-2 py-0.5 rounded">${escaparHTML(carta.clave)}</strong></span>
+            <button id="btn-fill-test-key" type="button" class="px-3 py-1.5 rounded-lg bg-dorado text-noche font-semibold hover:brightness-105 transition">
+              Usar clave de prueba
+            </button>
+          </div>
+        `
+        : '';
+
+      abrirModal(`
+        <div class="text-center pt-2">
+          <div class="wax-seal mx-auto mb-3">
+            <span class="text-2xl">${carta.icono}</span>
+          </div>
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">✦ ${escaparHTML(carta.etiqueta)} ✦</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">${escaparHTML(carta.titulo)}</h2>
+          <p class="text-xs sm:text-sm text-crema/75 mt-2 leading-relaxed">
+            Este sobre especial está sellado. Ingresa la clave secreta para abrir y leer la carta completa.
+          </p>
+
+          <div class="mt-4 p-3 rounded-xl bg-white/5 border border-dorado/20 text-xs text-crema/85 flex items-start gap-2 text-left">
+            <span class="text-base leading-none">💡</span>
+            <span><strong>Pista:</strong> ${escaparHTML(carta.pistaClave)}</span>
+          </div>
+
+          <form id="special-key-form" class="mt-5 space-y-3" autocomplete="off">
+            <input
+              id="special-key-input"
+              type="text"
+              placeholder="Escribe la clave secreta..."
+              class="w-full px-4 py-3.5 rounded-xl bg-black/45 border border-dorado/40 text-center text-crema placeholder-crema/40 text-base tracking-wider focus:outline-none focus:border-dorado focus:ring-2 focus:ring-dorado/40 transition"
+            />
+            <p id="special-key-error" class="hidden text-xs text-rose-300 font-medium"></p>
+            <button type="submit" class="w-full btn-gold py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
+              <span>🔓</span> Desbloquear carta
+            </button>
+          </form>
+
+          ${bloquePrueba}
+        </div>
+      `);
+
+      const input = document.getElementById('special-key-input');
+      const errorEl = document.getElementById('special-key-error');
+      const form = document.getElementById('special-key-form');
+
+      setTimeout(() => input.focus(), 120);
+
+      if (MODO_PRUEBA) {
+        const testBtn = document.getElementById('btn-fill-test-key');
+        if (testBtn) {
+          testBtn.addEventListener('click', () => {
+            playClickSound();
+            input.value = carta.clave;
+            form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit'));
+          });
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ingresada = normalizarClave(input.value);
+        const esperada = normalizarClave(carta.clave);
+
+        if (!ingresada) {
+          playErrorSound();
+          errorEl.textContent = 'Escribe primero la clave secreta de tu sobre 💌';
+          errorEl.classList.remove('hidden');
+          input.classList.add('animate-shake');
+          setTimeout(() => input.classList.remove('animate-shake'), 420);
+          return;
+        }
+
+        if (ingresada === esperada) {
+          const esPrimera = marcarCartaEspecialAbierta(carta.id);
+          if (esPrimera) {
+            playSuccessSound();
+            lanzarConfeti();
+          } else {
+            playClickSound();
+          }
+          mostrarCartaEspecial(carta, esPrimera);
+        } else {
+          playErrorSound();
+          errorEl.textContent = 'Esa clave no coincide con el sello del sobre. Inténtalo de nuevo, mi amor ❤️';
+          errorEl.classList.remove('hidden');
+          input.classList.add('animate-shake');
+          setTimeout(() => input.classList.remove('animate-shake'), 420);
+        }
+      });
+    }
+
+    function mostrarCartaEspecial(carta, recienAbierta = false) {
+      const urlLimpia = String(carta.cancionUrl || '').trim();
+      const botonSpotify = urlLimpia
+        ? `
+          <a
+            href="${escaparHTML(urlLimpia)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 btn-spotify py-3 px-4 rounded-xl text-sm"
+          >
+            <span>🎵</span>
+            <span>${escaparHTML(carta.cancionTitulo || 'Escuchar canción especial 🎵')}</span>
+          </a>
+        `
+        : '';
+
+      abrirModal(`
+        <div class="pt-1">
+          <div class="text-center mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-dorado/20 border border-dorado/45 text-dorado text-xs font-semibold">
+              ${recienAbierta ? '✨ ¡Carta desbloqueada!' : '📖 Carta guardada'} • ${escaparHTML(carta.etiqueta)}
+            </span>
+          </div>
+
+          <article class="parchment-paper rounded-2xl p-6 sm:p-7 text-left relative">
+            <div class="flex items-start justify-between gap-3 border-b border-amber-700/20 pb-4 mb-5">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-terciopelo font-semibold">
+                  ✦ ${escaparHTML(carta.etiqueta)} ✦
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-vino leading-tight mt-1">
+                  ${escaparHTML(carta.titulo)}
+                </h2>
+              </div>
+              <div class="w-12 h-12 shrink-0 rounded-full bg-terciopelo/15 border border-terciopelo/30 flex items-center justify-center text-2xl">
+                ${carta.icono}
+              </div>
+            </div>
+
+            <!-- Saludo -->
+            <p class="font-serif italic text-lg sm:text-xl font-semibold text-terciopelo mb-4">
+              ${escaparHTML(carta.saludo)}
+            </p>
+
+            <!-- Cuerpo de la carta con párrafos bien espaciados -->
+            <div class="text-sm sm:text-[15px] text-vino/90 font-normal">
+              ${formatearParrafos(carta.contenido)}
+            </div>
+
+            <!-- Firma alineada a la derecha -->
+            <div class="mt-6 pt-4 border-t border-amber-700/15 text-right">
+              <p class="font-serif italic text-lg sm:text-xl font-semibold text-vino">
+                ${escaparHTML(carta.firma)}
+              </p>
+            </div>
+
+            ${botonSpotify}
+          </article>
+
+          <div class="mt-4 flex justify-end">
+            <button id="btn-close-special-letter" type="button" class="btn-gold px-5 py-2.5 rounded-xl text-sm">
+              Volver al calendario ✨
+            </button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('btn-close-special-letter').addEventListener('click', cerrarModal);
+    }
+
+    /* -------------------------------------------------------------------------
+       FLUJO DE LOS 24 DÍAS: VERIFICACIÓN -> CLAVE -> MINIJUEGO -> RECOMPENSA
+       ------------------------------------------------------------------------- */
+    function manejarClickDia(item) {
+      const completado = state.completados.includes(item.dia);
+
+      if (completado) {
+        abrirModalCartaDia(item, false);
+        return;
+      }
+
+      if (estaBloqueadoPorFecha(item.dia)) {
+        abrirDialogo({
+          icono: '⏳',
+          titulo: `Aún falta para el ${item.dia} de diciembre`,
+          mensaje: 'La paciencia hace más mágica la sorpresa, mi Lau. Vuelve cuando llegue este día con tu tarjeta física.',
+          botones: [{ texto: 'Esperaré con ansias ❤️', clase: 'btn-gold px-5 py-2.5 rounded-xl text-sm' }]
+        });
+        return;
+      }
+
+      abrirModalClaveDia(item);
+    }
+
+    function abrirModalClaveDia(item) {
+      const bloquePrueba = MODO_PRUEBA
+        ? `
+          <div class="mt-4 p-3 rounded-xl bg-dorado/15 border border-dorado/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-dorado">🛠️ Prueba — Clave: <strong class="font-mono bg-black/35 px-2 py-0.5 rounded">${escaparHTML(item.clave)}</strong></span>
+            <button id="btn-fill-test-key" type="button" class="px-3 py-1.5 rounded-lg bg-dorado text-noche font-semibold hover:brightness-105 transition">
+              Usar clave de prueba
+            </button>
+          </div>
+        `
+        : '';
+
+      abrirModal(`
+        <div class="text-center pt-2">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-terciopelo/25 border border-dorado/45 text-3xl mb-3 shadow-lg">
+            ${item.icono}
+          </div>
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">Día ${item.dia} de Diciembre</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">Palabra Clave Secreta</h2>
+          <p class="text-xs sm:text-sm text-crema/75 mt-2 leading-relaxed">
+            Ingresa la palabra clave que viene escrita en la tarjeta física de tu regalo de hoy para desbloquear el reto:
+            <strong class="text-dorado">${obtenerEtiquetaJuego(item.juego.tipo)}</strong>.
+          </p>
+
+          <div class="mt-4 p-3 rounded-xl bg-white/5 border border-dorado/20 text-xs text-crema/85 flex items-start gap-2 text-left">
+            <span class="text-base leading-none">💡</span>
+            <span><strong>Pista:</strong> ${escaparHTML(item.pistaClave)}</span>
+          </div>
+
+          <form id="day-key-form" class="mt-5 space-y-3" autocomplete="off">
+            <input
+              id="day-key-input"
+              type="text"
+              placeholder="Escribe la palabra clave aquí..."
+              class="w-full px-4 py-3.5 rounded-xl bg-black/45 border border-dorado/40 text-center text-crema placeholder-crema/40 text-base tracking-wider focus:outline-none focus:border-dorado focus:ring-2 focus:ring-dorado/40 transition"
+            />
+            <p id="day-key-error" class="hidden text-xs text-rose-300 font-medium"></p>
+            <button type="submit" class="w-full btn-gold py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
+              <span>🔓</span> Desbloquear Día ${item.dia}
+            </button>
+          </form>
+
+          ${bloquePrueba}
+        </div>
+      `);
+
+      const input = document.getElementById('day-key-input');
+      const errorEl = document.getElementById('day-key-error');
+      const form = document.getElementById('day-key-form');
+
+      setTimeout(() => input.focus(), 120);
+
+      if (MODO_PRUEBA) {
+        const testBtn = document.getElementById('btn-fill-test-key');
+        if (testBtn) {
+          testBtn.addEventListener('click', () => {
+            playClickSound();
+            input.value = item.clave;
+            form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit'));
+          });
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ingresada = normalizarClave(input.value);
+        const esperada = normalizarClave(item.clave);
+
+        if (!ingresada) {
+          playErrorSound();
+          errorEl.textContent = 'Escribe la palabra secreta de tu tarjeta primero 💌';
+          errorEl.classList.remove('hidden');
+          input.classList.add('animate-shake');
+          setTimeout(() => input.classList.remove('animate-shake'), 420);
+          return;
+        }
+
+        if (ingresada === esperada) {
+          playClickSound();
+          iniciarMinijuego(item);
+        } else {
+          playErrorSound();
+          errorEl.textContent = 'Mmm, esa no es la palabra secreta. Revisa bien tu tarjeta física ❤️';
+          errorEl.classList.remove('hidden');
+          input.classList.add('animate-shake');
+          setTimeout(() => input.classList.remove('animate-shake'), 420);
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       DESPACHADOR DE LOS 5 MINIJUEGOS
+       ------------------------------------------------------------------------- */
+    function iniciarMinijuego(item) {
+      const tipo = item.juego.tipo;
+      if (tipo === 'raspa') return juegoRaspa(item);
+      if (tipo === 'trivia') return juegoTrivia(item);
+      if (tipo === 'memoria') return juegoMemoria(item);
+      if (tipo === 'palabra') return juegoPalabra(item);
+      if (tipo === 'corazones') return juegoCorazones(item);
+      completarDiaConCelebracion(item);
+    }
+
+    function completarDiaConCelebracion(item) {
+      playSuccessSound();
+      lanzarConfeti();
+      marcarDiaCompletado(item.dia);
+      abrirModalCartaDia(item, true);
+    }
+
+    /* -------------------------------------------------------------------------
+       MINIJUEGO 1: RASPA Y GANA (MOUSE + TOUCH EN CELULAR)
+       ------------------------------------------------------------------------- */
+    function juegoRaspa(item) {
+      abrirModal(`
+        <div class="text-center pt-1">
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">Día ${item.dia} • Raspa y Gana</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">Descubre tu mensaje oculto</h2>
+          <p class="text-xs sm:text-sm text-crema/75 mt-1.5 mb-4">
+            Raspa la lámina dorada con tu dedo o el mouse hasta revelar tu sorpresa ✨
+          </p>
+
+          <div id="scratch-box" class="scratch-wrapper">
+            <div class="scratch-underlay">
+              <div class="text-3xl mb-2">✨💌✨</div>
+              <p class="font-serif text-lg sm:text-xl font-bold leading-snug text-vino">
+                ${escaparHTML(item.juego.textoOculto || '¡Sorpresa navideña desbloqueada!')}
+              </p>
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-xs text-crema/80">
+            <span>Progreso raspado:</span>
+            <span id="scratch-pct" class="text-dorado font-semibold">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-black/45 overflow-hidden mt-1.5 border border-dorado/25">
+            <div id="scratch-bar" class="h-full bg-gradient-to-r from-terciopelo to-dorado transition-all duration-150" style="width: 0%"></div>
+          </div>
+
+          <!-- Botón de ayuda para revelar una vez que raspó un poco -->
+          <button id="btn-quick-reveal" type="button" class="hidden mt-4 w-full py-2.5 rounded-xl bg-white/10 hover:bg-dorado/20 border border-dorado/40 text-dorado text-xs sm:text-sm font-medium transition">
+            ✨ Terminar de revelar sorpresa
+          </button>
+
+          <button id="btn-open-letter-after-scratch" type="button" class="hidden mt-4 w-full btn-gold py-3.5 rounded-xl text-sm sm:text-base">
+            💌 Abrir mi carta y regalo del Día ${item.dia}
+          </button>
+        </div>
+      `);
+
+      const box = document.getElementById('scratch-box');
+      const canvas = document.getElementById('scratch-canvas');
+      const pctLabel = document.getElementById('scratch-pct');
+      const barEl = document.getElementById('scratch-bar');
+      const quickRevealBtn = document.getElementById('btn-quick-reveal');
+      const openLetterBtn = document.getElementById('btn-open-letter-after-scratch');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      let isDrawing = false;
+      let revealed = false;
+      let lastPos = null;
+      let moveTicks = 0;
+
+      function pintarCapaDorada() {
+        const rect = box.getBoundingClientRect();
+        const w = Math.max(240, Math.floor(rect.width));
+        const h = Math.max(190, Math.floor(rect.height));
+        canvas.width = w;
+        canvas.height = h;
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#c28b30');
+        grad.addColorStop(0.35, '#f9db97');
+        grad.addColorStop(0.68, '#d49a3c');
+        grad.addColorStop(1, '#f4c873');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Destellos sutiles sobre el dorado
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        for (let i = 0; i < 42; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 2.4 + 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = 'rgba(54, 21, 32, 0.85)';
+        ctx.font = '600 17px Poppins, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('✨ ¡RASPA AQUÍ! ✨', w / 2, h / 2 - 10);
+        ctx.font = '400 12px Poppins, sans-serif';
+        ctx.fillText('Desliza tu dedo o mouse', w / 2, h / 2 + 16);
+      }
+
+      requestAnimationFrame(pintarCapaDorada);
+
+      function finalizarRaspado() {
+        if (revealed) return;
+        revealed = true;
+        canvas.style.opacity = '0';
+        canvas.style.pointerEvents = 'none';
+        pctLabel.textContent = '100% ¡Descubierto!';
+        barEl.style.width = '100%';
+        quickRevealBtn.classList.add('hidden');
+        playSuccessSound();
+        lanzarConfeti();
+        marcarDiaCompletado(item.dia);
+        openLetterBtn.classList.remove('hidden');
+        openLetterBtn.addEventListener('click', () => abrirModalCartaDia(item, true), { once: true });
+      }
+
+      quickRevealBtn.addEventListener('click', finalizarRaspado);
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function rasparEn(pos) {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 44;
+
+        ctx.beginPath();
+        if (lastPos) {
+          ctx.moveTo(lastPos.x, lastPos.y);
+          ctx.lineTo(pos.x, pos.y);
+        } else {
+          ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        }
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        lastPos = pos;
+        moveTicks++;
+        if (moveTicks % 4 === 0) calcularPorcentaje();
+      }
+
+      function calcularPorcentaje() {
+        if (revealed || canvas.width === 0 || canvas.height === 0) return;
+        try {
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let transparentes = 0;
+          let total = 0;
+          for (let i = 3; i < data.length; i += 32) {
+            total++;
+            if (data[i] < 128) transparentes++;
+          }
+          const pct = Math.min(100, Math.round((transparentes / total) * 100));
+          pctLabel.textContent = `${pct}%`;
+          barEl.style.width = `${pct}%`;
+
+          if (pct >= 18 && pct < 50) {
+            quickRevealBtn.classList.remove('hidden');
+          }
+          if (pct >= 50) {
+            finalizarRaspado();
+          }
+        } catch (err) {
+          // Respaldo seguro
+        }
+      }
+
+      function onStart(e) {
+        if (revealed) return;
+        e.preventDefault();
+        isDrawing = true;
+        lastPos = null;
+        rasparEn(getPos(e));
+      }
+
+      function onMove(e) {
+        if (!isDrawing || revealed) return;
+        e.preventDefault();
+        rasparEn(getPos(e));
+      }
+
+      function onEnd() {
+        if (isDrawing && !revealed) {
+          isDrawing = false;
+          lastPos = null;
+          calcularPorcentaje();
+        }
+      }
+
+      canvas.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+      canvas.addEventListener('touchstart', onStart, { passive: false });
+      canvas.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
+
+      state.activeCleanup = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onEnd);
+        window.removeEventListener('touchend', onEnd);
+      };
+    }
+
+    /* -------------------------------------------------------------------------
+       MINIJUEGO 2: TRIVIA DE PAREJA
+       ------------------------------------------------------------------------- */
+    function juegoTrivia(item) {
+      const opcionesHtml = item.juego.opciones
+        .map(
+          (op, idx) => `
+          <button
+            type="button"
+            data-idx="${idx}"
+            class="trivia-option w-full text-left px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-dorado/20 border border-dorado/25 hover:border-dorado text-sm sm:text-base text-crema transition flex items-center gap-3"
+          >
+            <span class="w-7 h-7 shrink-0 rounded-full bg-dorado/20 text-dorado font-semibold text-xs flex items-center justify-center border border-dorado/40">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span>${escaparHTML(op)}</span>
+          </button>
+        `
+        )
+        .join('');
+
+      abrirModal(`
+        <div class="text-center pt-1">
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">Día ${item.dia} • Trivia de Nosotros</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">¿Qué tan bien nos conoces?</h2>
+
+          <div class="mt-4 p-4 sm:p-5 rounded-2xl bg-black/30 border border-dorado/30 text-base sm:text-lg font-medium text-crema leading-relaxed">
+            ${escaparHTML(item.juego.pregunta)}
+          </div>
+
+          <div id="trivia-options" class="mt-4 space-y-2.5">
+            ${opcionesHtml}
+          </div>
+
+          <div id="trivia-feedback" class="hidden mt-4 p-3 rounded-xl bg-terciopelo/35 border border-rose-300/40 text-xs sm:text-sm text-rose-100"></div>
+        </div>
+      `);
+
+      const feedbackEl = document.getElementById('trivia-feedback');
+      const botones = document.querySelectorAll('.trivia-option');
+
+      botones.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const elegido = Number(btn.getAttribute('data-idx'));
+          if (elegido === item.juego.indiceCorrecto) {
+            btn.classList.remove('bg-white/10');
+            btn.classList.add('bg-dorado', 'text-noche', 'font-semibold', 'border-dorado');
+            botones.forEach((b) => (b.disabled = true));
+            setTimeout(() => completarDiaConCelebracion(item), 460);
+          } else {
+            playErrorSound();
+            btn.classList.add('animate-shake', 'border-rose-400', 'bg-terciopelo/40');
+            setTimeout(() => btn.classList.remove('animate-shake'), 420);
+            feedbackEl.textContent = item.juego.mensajeError || '¡Casi, mi amor! Intenta con otra opción ❤️';
+            feedbackEl.classList.remove('hidden');
+          }
+        });
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       MINIJUEGO 3: MEMORIA (12 CARTAS / 6 PARES 3D)
+       ------------------------------------------------------------------------- */
+    function juegoMemoria(item) {
+      const baseEmojis = (item.juego.emojis && item.juego.emojis.length === 6)
+        ? item.juego.emojis
+        : ['❤️', '🎄', '🎁', '⭐', '☕', '🧸'];
+
+      const cartas = [...baseEmojis, ...baseEmojis];
+      for (let i = cartas.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cartas[i], cartas[j]] = [cartas[j], cartas[i]];
+      }
+
+      abrirModal(`
+        <div class="text-center pt-1">
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">Día ${item.dia} • Juego de Memoria</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">Encuentra las 6 parejas</h2>
+          <p class="text-xs sm:text-sm text-crema/75 mt-1">
+            Voltea y empareja todos los íconos para abrir tu carta ✨
+          </p>
+
+          <div class="mt-3 mb-4 flex items-center justify-center gap-3 text-xs sm:text-sm">
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-dorado/25">
+              Pares: <strong id="mem-pairs" class="text-dorado">0 / 6</strong>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-dorado/25">
+              Intentos: <strong id="mem-moves" class="text-dorado">0</strong>
+            </span>
+          </div>
+
+          <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-md mx-auto"></div>
+        </div>
+      `);
+
+      const grid = document.getElementById('memory-grid');
+      const pairsEl = document.getElementById('mem-pairs');
+      const movesEl = document.getElementById('mem-moves');
+
+      let seleccionadas = [];
+      let bloqueado = false;
+      let paresEncontrados = 0;
+      let intentos = 0;
+      let timerFlip = null;
+
+      cartas.forEach((emoji, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'memory-card focus:outline-none';
+        card.setAttribute('aria-label', `Carta ${index + 1}`);
+        card.innerHTML = `
+          <div class="memory-inner">
+            <div class="memory-face memory-front">✦</div>
+            <div class="memory-face memory-back">${emoji}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          if (bloqueado) return;
+          if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+          playClickSound();
+          card.classList.add('flipped');
+          seleccionadas.push({ card, emoji });
+
+          if (seleccionadas.length === 2) {
+            intentos++;
+            movesEl.textContent = intentos;
+            bloqueado = true;
+
+            const [primera, segunda] = seleccionadas;
+            if (primera.emoji === segunda.emoji) {
+              primera.card.classList.add('matched');
+              segunda.card.classList.add('matched');
+              paresEncontrados++;
+              pairsEl.textContent = `${paresEncontrados} / 6`;
+              playTone(740, 0.14, 'sine', 0.08);
+              seleccionadas = [];
+              bloqueado = false;
+
+              if (paresEncontrados === 6) {
+                setTimeout(() => completarDiaConCelebracion(item), 520);
+              }
+            } else {
+              timerFlip = setTimeout(() => {
+                primera.card.classList.remove('flipped');
+                segunda.card.classList.remove('flipped');
+                seleccionadas = [];
+                bloqueado = false;
+              }, 740);
+            }
+          }
+        });
+
+        grid.appendChild(card);
+      });
+
+      state.activeCleanup = () => clearTimeout(timerFlip);
+    }
+
+    /* -------------------------------------------------------------------------
+       MINIJUEGO 4: ORDENAR LETRAS (PALABRA SECRETA)
+       ------------------------------------------------------------------------- */
+    function juegoPalabra(item) {
+      const palabraObjetivo = normalizarClave(item.juego.palabraSecreta || 'AMOR').replace(/\s+/g, '');
+      const letrasOriginales = palabraObjetivo.split('');
+
+      let letrasMezcladas = [...letrasOriginales];
+      let intentosMezcla = 0;
+      do {
+        for (let i = letrasMezcladas.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [letrasMezcladas[i], letrasMezcladas[j]] = [letrasMezcladas[j], letrasMezcladas[i]];
+        }
+        intentosMezcla++;
+      } while (letrasMezcladas.join('') === palabraObjetivo && intentosMezcla < 10);
+
+      abrirModal(`
+        <div class="text-center pt-1">
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">Día ${item.dia} • Ordena las Letras</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">Forma la palabra secreta</h2>
+          <p class="text-xs sm:text-sm text-crema/85 mt-2 bg-white/5 border border-dorado/20 rounded-xl p-3">
+            💡 <strong>Pista:</strong> ${escaparHTML(item.juego.pistaJuego || 'Toca las letras en orden para formar la palabra.')}
+          </p>
+
+          <div id="word-slots" class="mt-5 flex flex-wrap items-center justify-center gap-2"></div>
+          <p id="word-feedback" class="hidden mt-3 text-xs sm:text-sm text-rose-300 font-medium"></p>
+          <div id="word-pool" class="mt-5 flex flex-wrap items-center justify-center gap-2.5"></div>
+
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <button id="word-backspace" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-dorado/25 text-xs sm:text-sm transition">
+              ⌫ Borrar letra
+            </button>
+            <button id="word-reset" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-dorado/25 text-xs sm:text-sm transition">
+              ↺ Reiniciar
+            </button>
+          </div>
+        </div>
+      `);
+
+      const slotsEl = document.getElementById('word-slots');
+      const poolEl = document.getElementById('word-pool');
+      const feedbackEl = document.getElementById('word-feedback');
+
+      const fichas = letrasMezcladas.map((char, idx) => ({ id: idx, char, usada: false }));
+      const elegidas = [];
+
+      function renderizarPalabra() {
+        slotsEl.innerHTML = '';
+        for (let i = 0; i < palabraObjetivo.length; i++) {
+          const ficha = elegidas[i];
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = ficha
+            ? 'w-11 h-12 sm:w-12 sm:h-13 rounded-xl bg-dorado text-noche font-bold text-lg sm:text-xl shadow-md flex items-center justify-center transition hover:brightness-105'
+            : 'w-11 h-12 sm:w-12 sm:h-13 rounded-xl bg-black/40 border-2 border-dashed border-dorado/40 text-crema/40 font-bold text-lg flex items-center justify-center';
+          slot.textContent = ficha ? ficha.char : '';
+          if (ficha) {
+            slot.title = 'Toca para devolver esta letra';
+            slot.addEventListener('click', () => {
+              playClickSound();
+              ficha.usada = false;
+              elegidas.splice(i, 1);
+              feedbackEl.classList.add('hidden');
+              renderizarPalabra();
+            });
+          }
+          slotsEl.appendChild(slot);
+        }
+
+        poolEl.innerHTML = '';
+        fichas.forEach((ficha) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = ficha.char;
+          btn.disabled = ficha.usada;
+          btn.className = ficha.usada
+            ? 'w-12 h-12 rounded-xl bg-white/5 border border-white/10 text-crema/20 font-bold text-lg cursor-default'
+            : 'w-12 h-12 rounded-xl bg-terciopelo/85 hover:bg-terciopelo border border-dorado/50 text-crema font-bold text-lg shadow-lg transition transform active:scale-90';
+
+          if (!ficha.usada) {
+            btn.addEventListener('click', () => {
+              if (elegidas.length >= palabraObjetivo.length) return;
+              playClickSound();
+              ficha.usada = true;
+              elegidas.push(ficha);
+              feedbackEl.classList.add('hidden');
+              renderizarPalabra();
+              verificarPalabra();
+            });
+          }
+          poolEl.appendChild(btn);
+        });
+      }
+
+      function verificarPalabra() {
+        if (elegidas.length < palabraObjetivo.length) return;
+        const formada = elegidas.map((f) => f.char).join('');
+        if (formada === palabraObjetivo) {
+          slotsEl.classList.add('scale-105', 'transition-transform');
+          setTimeout(() => completarDiaConCelebracion(item), 460);
+        } else {
+          playErrorSound();
+          feedbackEl.textContent = 'Casi, mi amor 💕 Ese orden todavía no es. Toca una letra arriba o reinicia.';
+          feedbackEl.classList.remove('hidden');
+          slotsEl.classList.add('animate-shake');
+          setTimeout(() => slotsEl.classList.remove('animate-shake'), 420);
+        }
+      }
+
+      document.getElementById('word-backspace').addEventListener('click', () => {
+        if (elegidas.length === 0) return;
+        playClickSound();
+        const ultima = elegidas.pop();
+        ultima.usada = false;
+        feedbackEl.classList.add('hidden');
+        renderizarPalabra();
+      });
+
+      document.getElementById('word-reset').addEventListener('click', () => {
+        playClickSound();
+        elegidas.length = 0;
+        fichas.forEach((f) => (f.usada = false));
+        feedbackEl.classList.add('hidden');
+        renderizarPalabra();
+      });
+
+      renderizarPalabra();
+    }
+
+    /* -------------------------------------------------------------------------
+       MINIJUEGO 5: ATRAPA LOS CORAZONES FLOTANTES
+       ------------------------------------------------------------------------- */
+    function juegoCorazones(item) {
+      const meta = item.juego.meta || 8;
+
+      abrirModal(`
+        <div class="text-center pt-1">
+          <p class="text-xs uppercase tracking-[0.2em] text-dorado font-semibold">Día ${item.dia} • Atrapa los Corazones</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-crema mt-1">Rompe el sello de amor</h2>
+          <p class="text-xs sm:text-sm text-crema/75 mt-1 mb-3">
+            ${escaparHTML(item.juego.instruccion || `Toca ${meta} corazones flotantes para abrir tu carta ✨`)}
+          </p>
+
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-2">
+            <span>Corazones atrapados:</span>
+            <span id="hearts-counter" class="text-dorado font-bold">0 / ${meta}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-black/45 overflow-hidden mb-3 border border-dorado/25">
+            <div id="hearts-bar" class="h-full bg-gradient-to-r from-terciopelo to-dorado transition-all duration-200" style="width: 0%"></div>
+          </div>
+
+          <div id="hearts-arena" class="hearts-arena">
+            <div class="absolute inset-x-0 bottom-3 text-center pointer-events-none opacity-45 text-xs">
+              💌 Toca los corazones que suben 💌
+            </div>
+          </div>
+        </div>
+      `);
+
+      const arena = document.getElementById('hearts-arena');
+      const counterEl = document.getElementById('hearts-counter');
+      const barEl = document.getElementById('hearts-bar');
+
+      let atrapados = 0;
+      let terminado = false;
+      const corazonesActivos = [];
+      const iconosCorazon = ['❤️', '💖', '💘', '💝', '💕'];
+      let rafId = null;
+      let spawnTimer = null;
+
+      function crearCorazon() {
+        if (terminado) return;
+        const rect = arena.getBoundingClientRect();
+        const anchoArena = Math.max(220, rect.width);
+        const altoArena = Math.max(240, rect.height);
+
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'floating-heart focus:outline-none';
+        el.textContent = iconosCorazon[Math.floor(Math.random() * iconosCorazon.length)];
+        el.setAttribute('aria-label', 'Atrapar corazón');
+
+        const obj = {
+          el,
+          x: Math.random() * (anchoArena - 66) + 8,
+          y: altoArena + 10,
+          baseX: 0,
+          speed: 1.3 + Math.random() * 1.15,
+          phase: Math.random() * Math.PI * 2,
+          amp: 14 + Math.random() * 18,
+          caught: false
+        };
+        obj.baseX = obj.x;
+
+        el.style.left = `${obj.x}px`;
+        el.style.top = `${obj.y}px`;
+
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (obj.caught || terminado) return;
+          obj.caught = true;
+          atrapados++;
+          playTone(580 + atrapados * 35, 0.12, 'sine', 0.08);
+
+          const burst = document.createElement('span');
+          burst.className = 'heart-burst';
+          burst.textContent = '+1 ❤️';
+          burst.style.left = `${obj.x + 12}px`;
+          burst.style.top = `${obj.y}px`;
+          arena.appendChild(burst);
+          setTimeout(() => burst.remove(), 680);
+
+          el.remove();
+          counterEl.textContent = `${atrapados} / ${meta}`;
+          barEl.style.width = `${Math.min(100, Math.round((atrapados / meta) * 100))}%`;
+
+          if (atrapados >= meta) {
+            terminado = true;
+            limpiarJuego();
+            setTimeout(() => completarDiaConCelebracion(item), 400);
+          }
+        });
+
+        arena.appendChild(el);
+        corazonesActivos.push(obj);
+      }
+
+      function animarCorazones() {
+        if (terminado) return;
+        for (let i = corazonesActivos.length - 1; i >= 0; i--) {
+          const c = corazonesActivos[i];
+          if (c.caught) {
+            corazonesActivos.splice(i, 1);
+            continue;
+          }
+          c.y -= c.speed;
+          c.phase += 0.045;
+          c.x = c.baseX + Math.sin(c.phase) * c.amp;
+          c.el.style.top = `${c.y}px`;
+          c.el.style.left = `${c.x}px`;
+
+          if (c.y < -65) {
+            c.el.remove();
+            corazonesActivos.splice(i, 1);
+          }
+        }
+        rafId = requestAnimationFrame(animarCorazones);
+      }
+
+      function limpiarJuego() {
+        clearInterval(spawnTimer);
+        cancelAnimationFrame(rafId);
+      }
+
+      crearCorazon();
+      setTimeout(crearCorazon, 320);
+      spawnTimer = setInterval(crearCorazon, 640);
+      rafId = requestAnimationFrame(animarCorazones);
+
+      state.activeCleanup = limpiarJuego;
+    }
+
+    /* -------------------------------------------------------------------------
+       CARTA Y REGALO RECOMPENSA DE CADA DÍA
+       ------------------------------------------------------------------------- */
+    function abrirModalCartaDia(item, recienDesbloqueado = false) {
+      const urlLimpia = String(item.cancionUrl || '').trim();
+      const tituloCancion = String(item.cancionTitulo || '').trim() || 'Escuchar canción del día 🎵';
+
+      const botonCancion = urlLimpia
+        ? `
+          <a
+            href="${escaparHTML(urlLimpia)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 btn-spotify py-3 px-4 rounded-xl text-sm"
+          >
+            <span>🎧</span>
+            <span>${escaparHTML(tituloCancion)}</span>
+          </a>
+        `
+        : '';
+
+      abrirModal(`
+        <div class="pt-1">
+          <div class="text-center mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-dorado/20 border border-dorado/45 text-dorado text-xs font-semibold">
+              ${recienDesbloqueado ? '🎉 ¡Sorpresa desbloqueada!' : '💌 Carta guardada'} • Día ${item.dia}
+            </span>
+          </div>
+
+          <article class="parchment-paper rounded-2xl p-5 sm:p-6 text-left relative">
+            <div class="flex items-start justify-between gap-3 border-b border-amber-700/20 pb-3.5 mb-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-terciopelo font-semibold">
+                  ${item.dia} de Diciembre
+                </p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-vino leading-tight mt-0.5">
+                  ${escaparHTML(item.titulo)}
+                </h2>
+              </div>
+              <div class="w-12 h-12 shrink-0 rounded-full bg-terciopelo/15 border border-terciopelo/30 flex items-center justify-center text-2xl">
+                ${item.icono}
+              </div>
+            </div>
+
+            <div class="text-sm sm:text-[15px] text-vino/90 font-normal">
+              ${formatearParrafos(item.mensaje)}
+            </div>
+
+            <!-- Recuadro destacado: Tu regalo de hoy -->
+            <div class="mt-5 p-4 rounded-xl bg-gradient-to-br from-amber-100/95 to-rose-100/75 border border-amber-600/35">
+              <p class="text-xs uppercase tracking-wider font-bold text-terciopelo flex items-center gap-1.5 mb-1">
+                <span>🎁</span> Tu regalo de hoy
+              </p>
+              <p class="text-sm text-vino font-medium leading-relaxed">
+                ${escaparHTML(item.regalo)}
+              </p>
+            </div>
+
+            ${botonCancion}
+          </article>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button id="btn-replay-game" type="button" class="text-xs text-crema/75 hover:text-dorado underline underline-offset-4 px-2 py-1.5 transition">
+              🎮 Volver a jugar
+            </button>
+            <button id="btn-back-calendar" type="button" class="btn-gold px-5 py-2.5 rounded-xl text-sm">
+              Volver al calendario ✨
+            </button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('btn-back-calendar').addEventListener('click', cerrarModal);
+      document.getElementById('btn-replay-game').addEventListener('click', () => {
+        playClickSound();
+        iniciarMinijuego(item);
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       ANIMACIÓN SUAVE DE NIEVE EN EL FONDO
+       ------------------------------------------------------------------------- */
+    function iniciarNieve() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let copos = [];
+
+      function ajustarTamano() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const cantidad = Math.min(78, Math.max(30, Math.floor(window.innerWidth / 17)));
+        copos = Array.from({ length: cantidad }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.4 + 0.8,
+          vy: Math.random() * 0.72 + 0.32,
+          vx: (Math.random() - 0.5) * 0.35,
+          opacity: Math.random() * 0.48 + 0.18
+        }));
+      }
+
+      function animar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const c of copos) {
+          c.y += c.vy;
+          c.x += c.vx + Math.sin(c.y * 0.01) * 0.22;
+
+          if (c.y > canvas.height + 6) {
+            c.y = -6;
+            c.x = Math.random() * canvas.width;
+          }
+          if (c.x > canvas.width + 6) c.x = -6;
+          if (c.x < -6) c.x = canvas.width + 6;
+
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 246, 236, ${c.opacity})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animar);
+      }
+
+      ajustarTamano();
+      window.addEventListener('resize', ajustarTamano);
+      animar();
+    }
+
+    /* -------------------------------------------------------------------------
+       CONFETI / DESTELLOS AL DESBLOQUEAR UN DÍA O UNA CARTA ESPECIAL
+       ------------------------------------------------------------------------- */
+    const confettiState = {
+      particulas: [],
+      corriendo: false
+    };
+
+    function lanzarConfeti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colores = ['#f5c97b', '#b83244', '#fdf6ec', '#f8a5b5', '#ffd76b'];
+      const cantidad = 95;
+
+      for (let i = 0; i < cantidad; i++) {
+        confettiState.particulas.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -(Math.random() * 9 + 4),
+          size: Math.random() * 7 + 4,
+          color: colores[Math.floor(Math.random() * colores.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+
+      if (!confettiState.corriendo) {
+        confettiState.corriendo = true;
+        animarConfeti(canvas, ctx);
+      }
+    }
+
+    function animarConfeti(canvas, ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = confettiState.particulas.length - 1; i >= 0; i--) {
+        const p = confettiState.particulas[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.24;
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= 0.011;
+
+        if (p.life <= 0 || p.y > canvas.height + 20) {
+          confettiState.particulas.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        ctx.restore();
+      }
+
+      if (confettiState.particulas.length > 0) {
+        requestAnimationFrame(() => animarConfeti(canvas, ctx));
+      } else {
+        confettiState.corriendo = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       CONTROLES DE SONIDO Y REINICIO DE PROGRESO (SOLO MODO PRUEBA)
+       ------------------------------------------------------------------------- */
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      state.sonidoActivo = !state.sonidoActivo;
+      document.getElementById('sound-icon').textContent = state.sonidoActivo ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = state.sonidoActivo ? 'Sonido' : 'Silencio';
+      mostrarToast(state.sonidoActivo ? 'Sonido activado 🎵' : 'Sonido silenciado');
+    });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      abrirDialogo({
+        icono: '🔄',
+        titulo: '¿Reiniciar todo el progreso?',
+        mensaje: 'Se volverán a sellar los 24 días y las dos cartas especiales en este dispositivo. Ideal mientras haces pruebas.',
+        botones: [
+          {
+            texto: 'Cancelar',
+            clase: 'px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-crema text-sm transition'
+          },
+          {
+            texto: 'Sí, reiniciar',
+            clase: 'btn-velvet px-5 py-2.5 rounded-xl text-sm',
+            onClick: () => {
+              state.completados = [];
+              state.cartasAbiertas = [];
+              guardarProgreso();
+              renderizarCartasEspeciales();
+              renderizarCalendario();
+              actualizarProgresoUI();
+              mostrarToast('Progreso reiniciado ✨');
+            }
+          }
+        ]
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       ARRANQUE AL CARGAR LA PÁGINA
+       ------------------------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      cargarProgreso();
+      inicializarModoUI();
+      renderizarCartasEspeciales();
+      renderizarCalendario();
+      actualizarProgresoUI();
+      iniciarNieve();
+    });
+  </script>
+</body>
+</html>
